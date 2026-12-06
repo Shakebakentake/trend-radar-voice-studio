@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend Radar & Voice Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23f97316'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f5f5f2, #131316); --panel: light-dark(#fff, #1c1c21); --line: light-dark(#e2e2dc, #2d2d35);
+  --text: light-dark(#1a1a1f, #ececf1); --dim: light-dark(#666672, #9b9ba8);
+  --accent: light-dark(#b93c0a, #fb923c); --accent-bg: light-dark(#fff0e6, #38220f);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+a { color: inherit; text-decoration: none; } a:hover { text-decoration: underline; }
+button, select, input, textarea { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+button { cursor: pointer; } button:hover { border-color: var(--dim); } button:disabled { opacity: .5; cursor: wait; }
+button.primary { background: var(--accent); border-color: var(--accent); color: light-dark(#fff, #1a1a1f); font-weight: 600; }
+textarea { width: 100%; resize: vertical; display: block; margin-top: 4px; }
+header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+h1 { font-size: 17px; margin: 0 8px 0 0; letter-spacing: -.01em; }
+nav { display: flex; gap: 4px; }
+nav button { border-color: transparent; background: none; } nav button[aria-selected=true] { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+#status { margin-left: auto; color: var(--dim); font-size: 13px; }
+main { max-width: 960px; margin: 0 auto; padding: 16px 20px 60px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.bar input[type=search] { flex: 1; min-width: 160px; }
+.chip { border-radius: 99px; padding: 3px 12px; font-size: 13px; } .chip[aria-pressed=true] { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.topic, .story { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; }
+.topic { display: flex; gap: 12px; padding: 12px 14px; }
+.vel { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 8px; background: var(--accent-bg); color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.vel.cold { background: none; border: 1px solid var(--line); color: var(--dim); font-weight: 400; }
+.body { flex: 1; min-width: 0; }
+.item { display: flex; gap: 8px; align-items: flex-start; padding: 3px 0; } .item > div { flex: 1; min-width: 0; }
+.item a.title { font-weight: 600; }
+details .item a.title, .story .item a.title { font-weight: 400; }
+.star { border: none; background: none; padding: 0 2px; font-size: 18px; line-height: 1.2; color: var(--dim); } .star.on { color: var(--accent); }
+.meta { color: var(--dim); font-size: 13px; } .meta a { text-decoration: underline; }
+.tag { display: inline-block; margin-left: 4px; padding: 0 7px; border: 1px solid var(--line); border-radius: 99px; font-size: 12px; }
+.summary { margin: 4px 0 0; color: var(--dim); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+details { margin-top: 6px; } summary { cursor: pointer; color: var(--accent); font-size: 13px; font-weight: 600; } details button { margin-top: 6px; font-size: 13px; }
+.story { padding: 14px 16px; } .story label { display: block; margin-top: 12px; font-size: 13px; color: var(--dim); }
+.story-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; } .story-head input { flex: 1; font-weight: 600; font-size: 16px; }
+.story .item select { flex: none; max-width: 170px; font-size: 13px; padding: 3px 6px; }
+.row { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+.script { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 14px; }
+.grid input, .grid select { display: block; width: 100%; margin-top: 4px; } input[type=range] { padding: 0; accent-color: var(--accent); }
+.voice strong { flex: 1; font-size: 16px; } .voice audio { flex: 1; height: 36px; min-width: 200px; } .voice output { color: var(--text); }
+#engines { color: var(--dim); font-size: 13px; margin-bottom: 12px; } #engines b { color: var(--text); }
+#wave { display: block; width: 100%; height: 130px; border-radius: 8px; background: var(--bg); cursor: pointer; touch-action: none; }
+#master { display: block; width: 100%; height: 40px; margin-top: 10px; }
+#past-renders { max-width: 300px; } #render-status { flex: 1; }
+.cap { margin: 4px 0; padding: 5px 10px; border-radius: 6px; line-height: 1.7; } .cap.on { background: var(--accent-bg); }
+.word { padding: 1px 2px; border-radius: 4px; cursor: pointer; } .word:hover { text-decoration: underline; }
+.word.on { background: var(--accent); color: light-dark(#fff, #1a1a1f); }
+.empty { color: var(--dim); padding: 30px 0; text-align: center; }
+#report { color: var(--dim); font-size: 13px; margin-bottom: 12px; white-space: pre-wrap; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Trend Radar &amp; Voice Studio</h1>
+  <nav role="tablist">
+    <button role="tab" data-tab="feed" aria-selected="true">Trend Feed</button>
+    <button role="tab" data-tab="angles" aria-selected="false">Story Angles</button>
+    <button role="tab" data-tab="voices" aria-selected="false">Character Voices</button>
+    <button role="tab" data-tab="render" aria-selected="false">Script to Audio</button>
+  </nav>
+  <span id="status" role="status"></span>
+  <button id="refresh" class="primary">Refresh feeds</button>
+</header>
+<main>
+  <section id="tab-feed">
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search headlines…" aria-label="Search headlines">
+      <select id="sort" aria-label="Sort by">
+        <option value="velocity">Hottest (velocity)</option><option value="new">Newest</option><option value="engagement">Most engagement</option>
+      </select>
+      <select id="hours" aria-label="Time window">
+        <option value="6">Last 6 hours</option><option value="24">Last 24 hours</option><option value="48" selected>Last 48 hours</option><option value="0">All time</option>
+      </select>
+    </div>
+    <div class="bar" id="chips"></div>
+    <div id="report" hidden></div>
+    <div id="feed"></div>
+  </section>
+  <section id="tab-angles" hidden><div id="stories"></div></section>
+  <section id="tab-voices" hidden>
+    <div id="engines"></div>
+    <div class="bar"><input id="new-voice" placeholder="NEW_CHARACTER" aria-label="New character name" maxlength="24"><button id="add-voice">Add character</button></div>
+    <div id="voices"></div><div id="voice-lists"></div>
+  </section>
+  <section id="tab-render" hidden>
+    <div class="story">
+      <label for="script" style="margin-top:0">Script — one line per turn: <code>CHARACTER [emotion]: dialogue</code>.
+        Add <code>punchline</code> or <code>interrupt</code> after the emotion, e.g. <code>[deadpan, punchline]</code>.</label>
+      <textarea id="script" class="script" rows="10" spellcheck="true"></textarea>
+      <p class="meta" id="script-help"></p>
+      <div class="row">
+        <button id="render-btn" class="primary">Render audio</button>
+        <button id="load-sample">Load sample script</button>
+        <select id="past-renders" aria-label="Open a previous render"></select>
+      </div>
+      <p class="meta" id="render-status" role="status"></p>
+    </div>
+    <div id="player" class="story" hidden>
+      <canvas id="wave" role="img" aria-label="Waveform of the rendered audio, coloured by speaker. Click to jump to that moment."></canvas>
+      <audio id="master" controls preload="auto"></audio>
+      <p class="meta" id="render-stats"></p>
+      <div id="captions"></div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const ago = ts => { const m = (Date.now() / 1000 - ts) / 60; return m < 60 ? `${Math.max(1, m | 0)}m` : m < 1440 ? `${m / 60 | 0}h` : `${m / 1440 | 0}d`; };
+async function api(path, method = 'GET', body) {
+  const r = await fetch('/api/' + path, {method, headers: body ? {'Content-Type': 'application/json'} : {}, body: body && JSON.stringify(body)});
+  if (!r.ok) {
+    const d = (await r.json().catch(() => ({}))).detail;  // string, or a list of field errors from validation
+    throw new Error(Array.isArray(d) ? d.map(x => `${x.loc.at(-1)}: ${x.msg}`).join('; ') : d || r.statusText);
+  }
+  return (r.headers.get('content-type') || '').includes('json') ? r.json() : r.text();
+}
+const state = {tag: '', stories: []};
+
+// ---------- Trend Feed ----------
+const metaLine = it => `${esc(it.sources)} · ${ago(it.published_ts)} ago${it.engagement ? ` · ${it.engagement.toLocaleString()} points+comments` : ''}` +
+  (it.discussion_url ? ` · <a href="${esc(it.discussion_url)}" target="_blank" rel="noopener noreferrer">discussion</a>` : '');
+const itemHtml = it => `<div class="item">
+  <button class="star ${it.story ? 'on' : ''}" data-act="${it.story ? 'unstar' : 'star'}" data-id="${it.id}" aria-pressed="${!!it.story}"
+    title="${it.story ? 'Bookmarked in “' + esc(it.story) + '” — click to remove' : 'Bookmark'}">${it.story ? '★' : '☆'}</button>
+  <div><a class="title" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>
+    <div class="meta">${metaLine(it)}${it.tags.split(',').filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    ${it.summary ? `<p class="summary">${esc(it.summary)}</p>` : ''}</div></div>`;
+const topicHtml = g => `<article class="topic">
+  <div class="vel ${g[0].velocity < 2 ? 'cold' : ''}" title="Velocity = sources covering this topic × recency-weighted mentions">${g[0].velocity.toFixed(1)}</div>
+  <div class="body">${itemHtml(g[0])}${g.length > 1 ? `<details><summary>${g.length} headlines across ${g[0].cluster_sources} sources</summary>
+    ${g.slice(1).map(itemHtml).join('')}
+    <button data-act="star-all" data-ids="${g.map(i => i.id)}" data-name="${esc(g[0].title.slice(0, 60))}">Bookmark all ${g.length} as one story</button></details>` : ''}</div></article>`;
+
+async function loadFeed() {
+  const items = await api('items?' + new URLSearchParams({tag: state.tag, q: $('#q').value, sort: $('#sort').value, hours: $('#hours').value}));
+  const groups = new Map();  // related headlines share a cluster_id; first seen (best-ranked) leads
+  for (const it of items) groups.has(it.cluster_id) ? groups.get(it.cluster_id).push(it) : groups.set(it.cluster_id, [it]);
+  $('#feed').innerHTML = [...groups.values()].map(topicHtml).join('') || '<p class="empty">Nothing here yet — try Refresh feeds or widen the filters.</p>';
+}
+async function loadMeta() {
+  const m = await api('meta');
+  $('#status').textContent = `${m.items.toLocaleString()} stories · ${m.last_fetch ? 'updated ' + ago(m.last_fetch) + ' ago' : 'never fetched'}`;
+  $('#chips').innerHTML = ['', ...m.tags].map(t => `<button class="chip" data-act="tag" data-tag="${esc(t)}" aria-pressed="${t === state.tag}">${esc(t || 'all')}</button>`).join('');
+}
+$('#refresh').onclick = async e => {
+  e.target.disabled = true; e.target.textContent = 'Fetching…';
+  try {
+    const rep = await api('fetch', 'POST'), bad = rep.filter(r => r.error);
+    $('#report').hidden = false;
+    $('#report').textContent = `Fetched ${rep.length - bad.length}/${rep.length} sources, ${rep.reduce((n, r) => n + r.new, 0)} new stories.` +
+      (bad.length ? '\nFailed: ' + bad.map(r => `${r.source} (${r.error})`).join('; ') : '');
+  } catch (err) { alert('Fetch failed: ' + err.message); }
+  e.target.disabled = false; e.target.textContent = 'Refresh feeds';
+  loadMeta(); loadFeed();
+};
+let typing; $('#q').oninput = () => { clearTimeout(typing); typing = setTimeout(loadFeed, 250); };
+$('#sort').onchange = $('#hours').onchange = loadFeed;
+
+// ---------- Story Angles ----------
+const storyHtml = s => `<section class="story" data-sid="${s.id}">
+  <div class="story-head"><input class="name" value="${esc(s.name)}" aria-label="Story name" ${s.id === 1 ? 'disabled' : ''}>
+    <span class="meta">${s.items.length} headline${s.items.length === 1 ? '' : 's'}</span>
+    ${s.id === 1 ? '' : '<button data-act="del-story">Delete</button>'}</div>
+  ${s.items.map(it => `<div class="item"><button class="star on" data-act="unstar" data-id="${it.id}" title="Remove bookmark" aria-label="Remove bookmark">×</button>
+    <div><a class="title" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a><div class="meta">${metaLine(it)}</div></div>
+    <select data-act="move" data-id="${it.id}" aria-label="Move to story">${state.stories.map(o => `<option value="${esc(o.name)}" ${o.id === s.id ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}<option value="">+ New story…</option></select></div>`).join('')
+    || '<p class="meta">No headlines yet — star some in the Trend Feed.</p>'}
+  <label>Angle — what's funny or interesting here?<textarea class="angle" rows="2">${esc(s.angle)}</textarea></label>
+  <div class="row"><button data-act="copy-brief" class="primary">Copy prompt brief</button><button data-act="dl-brief">Download .md</button><span class="meta note"></span></div>
+  <label>Finished script — paste it back here, one line per turn: <code>CHARACTER [emotion]: dialogue</code>
+    <textarea class="script" rows="7" placeholder="ALEX [deadpan]: So that happened.&#10;SAM [excited]: Oh, it gets better.">${esc(s.script)}</textarea></label>
+  <div class="row"><button data-act="save-story">Save</button><button data-act="to-render">Render this script →</button></div>
+</section>`;
+async function loadStories() {
+  state.stories = await api('stories');
+  $('#stories').innerHTML = state.stories.map(storyHtml).join('');
+}
+async function saveStory(el) {
+  const s = el.closest('.story'), note = s.querySelector('.note');
+  try {
+    await api('stories/' + s.dataset.sid, 'PUT', {name: s.querySelector('.name').value, angle: s.querySelector('.angle').value, script: s.querySelector('.script').value});
+    note.textContent = 'Saved';
+  } catch (err) { note.textContent = 'Not saved: ' + err.message; throw err; }
+  setTimeout(() => note.textContent = '', 2500);
+}
+$('#stories').addEventListener('change', async e => {
+  if (e.target.dataset.act === 'move') {
+    const story = e.target.value || prompt('Name for the new story:');
+    if (story) await api('bookmarks', 'POST', {item_ids: [+e.target.dataset.id], story});
+    loadStories();
+  } else saveStory(e.target).catch(() => {});  // autosave on blur; the error is already shown in the note
+});
+
+// ---------- Character Voices ----------
+const VOICE_DEFAULTS = {engine: 'kokoro', voice_id: 'af_heart', fallback_voice: 'en-US-AriaNeural', speed: 1, pitch: 0, pause_before_ms: 300, pause_after_ms: 200, eq: 'studio'};
+const opt = (v, cur, label = v) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(label)}</option>`;
+const voiceHtml = (v, d) => `<section class="story voice" data-name="${esc(v.name)}">
+  <div class="story-head"><strong>${esc(v.name)}</strong><span class="meta note"></span><button data-act="del-voice">Delete</button></div>
+  <div class="grid">
+    <label>Engine<select name="engine">${d.engines.map(e => opt(e.name, v.engine, e.name + (e.available ? '' : ' (unavailable, uses fallback)'))).join('')}</select></label>
+    <label>Voice ID<input name="voice_id" value="${esc(v.voice_id)}" list="voices-${esc(v.engine)}"></label>
+    <label>Fallback voice (edge-tts)<input name="fallback_voice" value="${esc(v.fallback_voice)}" list="voices-edge-tts"></label>
+    <label>EQ filter<select name="eq">${d.eq.map(e => opt(e, v.eq)).join('')}</select></label>
+    <label>Speed <output></output><input type="range" name="speed" min="0.5" max="2" step="0.01" value="${v.speed}"></label>
+    <label>Pitch <output></output><input type="range" name="pitch" min="-12" max="12" step="0.5" value="${v.pitch}"></label>
+    <label>Pause before a punchline (ms)<input type="number" name="pause_before_ms" min="0" max="5000" step="50" value="${v.pause_before_ms}"></label>
+    <label>Pause after a punchline (ms)<input type="number" name="pause_after_ms" min="0" max="5000" step="50" value="${v.pause_after_ms}"></label>
+  </div>
+  <label>Test line<textarea class="sample" rows="2">Well, that escalated quickly.</textarea></label>
+  <div class="row"><button data-act="preview" class="primary">Preview</button><button data-act="preview-punch">Preview as punchline</button><audio controls hidden></audio></div>
+  <p class="meta result" role="status"></p>
+</section>`;
+const showSliders = root => { for (const r of root.querySelectorAll('input[type=range]')) r.previousElementSibling.textContent =
+  r.name === 'speed' ? `${(+r.value).toFixed(2)}×` : `${r.value > 0 ? '+' : ''}${(+r.value).toFixed(1)} semitones`; };
+async function loadVoices() {
+  const d = await api('voices');
+  $('#engines').innerHTML = d.engines.map(e => `<div><b>${esc(e.name)}</b> — ${e.available ? 'ready' + (e.voices.length ? `, ${e.voices.length} voices` : '') : 'unavailable, its lines fall back to edge-tts'}${e.reason ? ' · ' + esc(e.reason) : ''}</div>`).join('');
+  $('#voice-lists').innerHTML = d.engines.map(e => `<datalist id="voices-${esc(e.name)}">${e.voices.map(v => `<option value="${esc(v)}">`).join('')}</datalist>`).join('');
+  $('#voices').innerHTML = d.profiles.map(v => voiceHtml(v, d)).join('');
+  showSliders($('#voices'));
+}
+async function saveVoice(card) {
+  const note = card.querySelector('.note');
+  const body = Object.fromEntries([...card.querySelectorAll('[name]')].map(f => [f.name, f.type === 'range' || f.type === 'number' ? +f.value : f.value]));
+  try { await api('voices/' + card.dataset.name, 'PUT', body); note.textContent = 'Saved'; }
+  catch (err) { note.textContent = 'Not saved — ' + err.message; throw err; }
+}
+$('#voices').addEventListener('input', e => { if (e.target.type === 'range') showSliders(e.target.closest('.voice')); });
+$('#voices').addEventListener('change', e => {
+  if (!e.target.name) return;  // the test line isn't part of the profile
+  const card = e.target.closest('.voice');
+  if (e.target.name === 'engine') card.querySelector('[name=voice_id]').setAttribute('list', 'voices-' + e.target.value);
+  saveVoice(card).catch(() => {});
+});
+$('#voices').addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'), card = b?.closest('.voice');
+  if (!b) return;
+  if (b.dataset.act === 'del-voice') {
+    if (confirm(`Delete the voice profile for ${card.dataset.name}?`)) { await api('voices/' + card.dataset.name, 'DELETE'); loadVoices(); }
+    return;
+  }
+  const out = card.querySelector('.result'), audio = card.querySelector('audio');
+  b.disabled = true; out.textContent = 'Rendering…';
+  try {
+    await saveVoice(card);
+    const m = await api(`voices/${card.dataset.name}/preview`, 'POST', {text: card.querySelector('.sample').value, punchline: b.dataset.act === 'preview-punch'});
+    audio.src = m.url; audio.hidden = false; audio.play().catch(() => {});
+    out.textContent = `Rendered with ${m.engine}${m.fallback_note ? ` as a fallback (${m.fallback_note})` : ''} · ${(m.duration_ms / 1000).toFixed(2)} s · ` +
+      (m.words ? `${m.words.length} word timings` : 'no word timings from this engine');
+  } catch (err) { out.textContent = 'Preview failed — ' + err.message; }
+  b.disabled = false;
+});
+$('#add-voice').onclick = async () => {
+  const name = $('#new-voice').value.trim().toUpperCase();
+  if (!name) return;
+  if (document.querySelector(`.voice[data-name="${CSS.escape(name)}"]`)) return alert(`${name} already has a voice profile.`);
+  try { await api('voices/' + encodeURIComponent(name), 'PUT', VOICE_DEFAULTS); $('#new-voice').value = ''; loadVoices(); }
+  catch (err) { alert(err.message); }
+};
+
+// ---------- Script to Audio ----------
+const SAMPLE = `ALEX [deadpan]: Breaking news. A goose has shut down an entire airport.
+SAM [excited]: One goose? Against a whole airport?
+ALEX [neutral]: It walked onto the runway and refused to leave.
+SAM [confused]: Did anyone try asking it nicely?
+ALEX [deadpan]: They sent a negotiator. The goose bit him.
+SAM [excited, interrupt]: It bit the negotiator!
+ALEX [smug]: Flights resumed after three hours.
+SAM [deadpan, punchline]: The goose has not apologized.`;
+const SPEAKER_COLORS = ['#f97316', '#38bdf8', '#a3e635', '#e879f9', '#facc15', '#fb7185'];
+const WAVE_H = 130;
+let shown = null;  // the render on screen: {t: timeline, samples, image, color()}
+
+function wavSamples(buf) {  // 16-bit mono PCM, as the mixer writes it: walk the chunks to "data"
+  const v = new DataView(buf);
+  let p = 12;
+  while (v.getUint32(p) !== 0x64617461) p += 8 + v.getUint32(p + 4, true) + (v.getUint32(p + 4, true) & 1);
+  return new Int16Array(buf, p + 8, Math.min(v.getUint32(p + 4, true), buf.byteLength - p - 8) >> 1);
+}
+function drawWave() {
+  if (!shown?.samples) return;
+  const c = $('#wave'), w = c.clientWidth, dpr = devicePixelRatio || 1, {t, samples} = shown;
+  if (!w) return;  // tab hidden
+  c.width = w * dpr; c.height = WAVE_H * dpr;
+  const g = c.getContext('2d');
+  g.scale(dpr, dpr);
+  for (const l of t.lines) {  // one translucent band per line, so overlapping banter shows as a darker patch
+    g.fillStyle = shown.color(l.character) + '40';
+    g.fillRect(l.start_ms / t.duration_ms * w, 0, (l.end_ms - l.start_ms) / t.duration_ms * w, WAVE_H);
+  }
+  g.fillStyle = getComputedStyle(document.body).color;
+  for (let x = 0, per = samples.length / w; x < w; x++) {  // min/max of the samples under each pixel column
+    let lo = 0, hi = 0;
+    for (let i = Math.floor(x * per), end = Math.floor((x + 1) * per); i < end; i++) { if (samples[i] < lo) lo = samples[i]; else if (samples[i] > hi) hi = samples[i]; }
+    g.fillRect(x, (1 - hi / 32768) * WAVE_H / 2, 1, Math.max(1, (hi - lo) / 32768 * WAVE_H / 2));
+  }
+  shown.image = g.getImageData(0, 0, c.width, c.height);
+  tick();
+}
+function tick() {  // playhead + highlight the line and word being spoken, straight from timeline.json
+  if (!shown?.image) return;
+  const a = $('#master'), c = $('#wave'), g = c.getContext('2d'), ms = a.currentTime * 1000;
+  g.putImageData(shown.image, 0, 0);
+  g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent');
+  g.fillRect(ms / shown.t.duration_ms * c.clientWidth - 1, 0, 2, WAVE_H);
+  for (const el of document.querySelectorAll('#captions [data-start]')) el.classList.toggle('on', ms >= el.dataset.start && ms < el.dataset.end);
+  if (!a.paused) requestAnimationFrame(tick);
+}
+async function showRender(t, base) {
+  const speakers = [...new Set(t.lines.map(l => l.character))];
+  shown = {t, color: name => SPEAKER_COLORS[speakers.indexOf(name) % SPEAKER_COLORS.length]};
+  $('#player').hidden = false;
+  $('#master').src = base + t.audio;
+  $('#render-stats').innerHTML = `${(t.duration_ms / 1000).toFixed(1)} s · ${t.loudness_lufs} LUFS · true peak ${t.true_peak_db} dBTP · voiced by ${esc([...new Set(t.lines.map(l => l.engine))].join(' + '))}` +
+    ` · <a href="${esc(base)}master.wav" download="master-${esc(t.id)}.wav">Download master.wav</a> · <a href="${esc(base)}timeline.json" download="timeline-${esc(t.id)}.json">Download timeline.json</a>`;
+  $('#captions').innerHTML = t.lines.map(l => `<p class="cap" data-start="${l.start_ms}" data-end="${l.end_ms}"><b style="color:${shown.color(l.character)}">${esc(l.character)}</b>` +
+    `<span class="tag">${esc(l.emotion)}${l.punchline ? ' · punchline' : ''}${l.interrupt ? ' · interrupt' : ''}</span> ` +
+    l.words.map(w => `<span class="word" data-start="${w.start_ms}" data-end="${w.end_ms}" title="${w.start_ms}–${w.end_ms} ms · ${esc(w.timing)} timing">${esc(w.text)}</span>`).join(' ') + '</p>').join('');
+  shown.samples = wavSamples(await (await fetch(base + t.audio)).arrayBuffer());
+  drawWave();
+}
+async function loadRenders() {
+  const list = await api('renders');
+  $('#past-renders').innerHTML = `<option value="">${list.length ? 'Open a previous render…' : 'No previous renders yet'}</option>` +
+    list.map(r => `<option value="${esc(r.url)}">${esc(r.id)} · ${(r.duration_ms / 1000).toFixed(0)} s · ${esc(r.first)}</option>`).join('');
+}
+async function loadRenderTab() {
+  const m = await api('meta');
+  $('#script-help').textContent = `Characters with voices: ${m.characters.join(', ')}. Emotions: ${m.emotions.join(', ')}.`;
+  if (!$('#script').value) $('#script').value = localStorage.getItem('script') || '';
+  loadRenders(); drawWave();
+}
+$('#script').oninput = e => localStorage.setItem('script', e.target.value);  // keep the draft across reloads
+$('#load-sample').onclick = () => { $('#script').value = SAMPLE; $('#script').oninput({target: $('#script')}); };
+$('#past-renders').onchange = async e => {
+  if (e.target.value) showRender(await (await fetch(e.target.value + 'timeline.json')).json(), e.target.value);
+};
+$('#render-btn').onclick = async e => {
+  const status = $('#render-status'), began = Date.now();
+  e.target.disabled = true;
+  const timer = setInterval(() => status.textContent = `Rendering… ${Math.round((Date.now() - began) / 1000)} s. Local voices take about as long as the audio itself; the first render after starting adds about 30 s.`, 500);
+  let result = null, failure = '';
+  try { result = await api('render', 'POST', {script: $('#script').value}); } catch (err) { failure = err.message; }
+  clearInterval(timer); e.target.disabled = false;
+  status.textContent = result ? `Rendered in ${Math.round((Date.now() - began) / 1000)} s.` : 'Could not render — ' + failure;
+  if (result) { await showRender(result, result.url); loadRenders(); }
+};
+for (const ev of ['play', 'pause', 'seeked', 'ended']) $('#master').addEventListener(ev, tick);
+$('#wave').addEventListener('pointerdown', e => { $('#master').currentTime = e.offsetX / e.target.clientWidth * shown.t.duration_ms / 1000; });
+$('#captions').addEventListener('click', e => {
+  const w = e.target.closest('.word');
+  if (w) { $('#master').currentTime = w.dataset.start / 1000; $('#master').play(); }
+});
+addEventListener('resize', drawWave);
+
+// ---------- clicks ----------
+const TABS = {feed: loadFeed, angles: loadStories, voices: loadVoices, render: loadRenderTab};
+function showTab(name) {
+  for (const t of document.querySelectorAll('[data-tab]')) t.setAttribute('aria-selected', t.dataset.tab === name);
+  for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== 'tab-' + name;
+  return TABS[name]();
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act], [data-tab]');
+  if (!b || b.closest('#voices')) return;
+  if (b.dataset.tab) return showTab(b.dataset.tab);
+  const act = b.dataset.act, inStories = !!b.closest('#stories'), sid = b.closest('.story')?.dataset.sid;
+  try {
+    if (act === 'tag') { state.tag = b.dataset.tag; loadMeta(); return loadFeed(); }
+    if (act === 'to-render') {
+      await saveStory(b);
+      $('#script').value = b.closest('.story').querySelector('.script').value; $('#script').oninput({target: $('#script')});
+      return showTab('render');
+    }
+    if (act === 'star') await api('bookmarks', 'POST', {item_ids: [+b.dataset.id]});
+    if (act === 'unstar') await api('bookmarks/' + b.dataset.id, 'DELETE');
+    if (act === 'star-all') await api('bookmarks', 'POST', {item_ids: b.dataset.ids.split(',').map(Number), story: b.dataset.name});
+    if (act === 'del-story' && confirm('Delete this story and its bookmarks? The script will be lost.')) await api('stories/' + sid, 'DELETE');
+    if (act === 'save-story') return await saveStory(b);
+    if (act === 'copy-brief' || act === 'dl-brief') {
+      await saveStory(b);  // the brief includes the angle, so persist it first
+      const text = await api(`stories/${sid}/brief`);
+      if (act === 'copy-brief') b.closest('.story').querySelector('.note').textContent = await navigator.clipboard.writeText(text)
+        .then(() => 'Brief copied — paste it into your writer of choice', () => 'Clipboard blocked by the browser — use Download .md instead');
+      else Object.assign(document.createElement('a'), {href: URL.createObjectURL(new Blob([text], {type: 'text/markdown'})), download: `brief-${sid}.md`}).click();
+      return;
+    }
+    if (['star', 'unstar', 'star-all', 'del-story'].includes(act)) inStories ? loadStories() : loadFeed();
+  } catch (err) { if (!['save-story', 'to-render'].includes(act) && !act.endsWith('brief')) alert(err.message); }
+});
+
+loadMeta(); loadFeed();
+</script>
+</body>
+</html>

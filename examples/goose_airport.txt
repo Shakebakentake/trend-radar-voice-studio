@@ -1,0 +1,9 @@
+# About 20 seconds, two characters. Used by tests/test_mixer.py.
+ALEX [deadpan]: Breaking news. A goose has shut down an entire airport.
+SAM [excited]: One goose? Against a whole airport?
+ALEX [neutral]: It walked onto the runway and refused to leave.
+SAM [confused]: Did anyone try asking it nicely?
+ALEX [deadpan]: They sent a negotiator. The goose bit him.
+SAM [excited, interrupt]: It bit the negotiator!
+ALEX [smug]: Flights resumed after three hours.
+SAM [deadpan, punchline]: The goose has not apologized.

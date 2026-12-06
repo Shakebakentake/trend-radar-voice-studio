@@ -1,0 +1,73 @@
+{
+  "sources": [
+    {
+      "name": "The Odd Times",
+      "type": "rss",
+      "url": "feeds/odd-times.xml",
+      "tags": [
+        "weird"
+      ]
+    },
+    {
+      "name": "Harbor Wire",
+      "type": "rss",
+      "url": "feeds/harbor-wire.xml",
+      "tags": [
+        "world"
+      ]
+    },
+    {
+      "name": "Northbridge Post",
+      "type": "rss",
+      "url": "feeds/northbridge-post.xml",
+      "tags": [
+        "world"
+      ]
+    },
+    {
+      "name": "Pixel Ledger",
+      "type": "rss",
+      "url": "feeds/pixel-ledger.xml",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "name": "Coin & Counter",
+      "type": "rss",
+      "url": "feeds/coin-counter.xml",
+      "tags": [
+        "finance"
+      ]
+    }
+  ],
+  "niches": {
+    "tech": [
+      "smart",
+      "update",
+      "robot",
+      "app"
+    ],
+    "gaming": [
+      "game",
+      "speedrunner"
+    ],
+    "finance": [
+      "futures",
+      "market",
+      "bank",
+      "prices"
+    ],
+    "consumer": [
+      "fridge",
+      "coffee",
+      "kitchen",
+      "kitchens"
+    ],
+    "weird": [
+      "goose",
+      "raccoon",
+      "backwards"
+    ]
+  }
+}

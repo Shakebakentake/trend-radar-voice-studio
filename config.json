@@ -1,0 +1,45 @@
+{
+  "user_agent": "TrendRadar/0.1 (local personal feed reader)",
+  "retain_days": 14,
+  "sources": [
+    {"name": "Hacker News", "type": "hn", "limit": 30, "tags": ["tech"]},
+
+    {"name": "r/technology", "type": "reddit", "enabled": false,"sub": "technology", "tags": ["tech"]},
+    {"name": "r/Games", "type": "reddit", "enabled": false,"sub": "Games", "tags": ["gaming"]},
+    {"name": "r/wallstreetbets", "type": "reddit", "enabled": false,"sub": "wallstreetbets", "tags": ["finance"]},
+    {"name": "r/nottheonion", "type": "reddit", "enabled": false,"sub": "nottheonion", "tags": ["weird"]},
+    {"name": "r/offbeat", "type": "reddit", "enabled": false,"sub": "offbeat", "tags": ["weird"]},
+    {"name": "r/worldnews", "type": "reddit", "enabled": false,"sub": "worldnews", "tags": ["world"]},
+
+    {"name": "The Verge", "type": "rss", "url": "https://www.theverge.com/rss/index.xml", "tags": ["tech"]},
+    {"name": "Ars Technica", "type": "rss", "url": "https://feeds.arstechnica.com/arstechnica/index", "tags": ["tech"]},
+    {"name": "TechCrunch", "type": "rss", "url": "https://techcrunch.com/feed/", "tags": ["tech"]},
+    {"name": "Wired", "type": "rss", "url": "https://www.wired.com/feed/rss", "tags": ["tech"]},
+    {"name": "Engadget", "type": "rss", "url": "https://www.engadget.com/rss.xml", "tags": ["tech", "consumer"]},
+    {"name": "Product Hunt", "type": "rss", "url": "https://www.producthunt.com/feed", "tags": ["consumer"]},
+
+    {"name": "Polygon", "type": "rss", "url": "https://www.polygon.com/rss/index.xml", "tags": ["gaming"]},
+    {"name": "Eurogamer", "type": "rss", "url": "https://www.eurogamer.net/feed", "tags": ["gaming"]},
+    {"name": "Kotaku", "type": "rss", "url": "https://kotaku.com/rss", "tags": ["gaming"]},
+    {"name": "PC Gamer", "type": "rss", "url": "https://www.pcgamer.com/rss/", "tags": ["gaming"]},
+
+    {"name": "CNBC", "type": "rss", "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html", "tags": ["finance"]},
+    {"name": "MarketWatch", "type": "rss", "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories", "tags": ["finance"]},
+    {"name": "Guardian Business", "type": "rss", "url": "https://www.theguardian.com/business/rss", "tags": ["finance"]},
+
+    {"name": "UPI Odd News", "type": "rss", "url": "https://rss.upi.com/news/odd_news.rss", "tags": ["weird"]},
+
+    {"name": "BBC World", "type": "rss", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "tags": ["world"]},
+    {"name": "Guardian World", "type": "rss", "url": "https://www.theguardian.com/world/rss", "tags": ["world"]},
+    {"name": "Al Jazeera", "type": "rss", "url": "https://www.aljazeera.com/xml/rss/all.xml", "tags": ["world"]},
+    {"name": "DW", "type": "rss", "url": "https://rss.dw.com/rdf/rss-en-all", "tags": ["world"]},
+    {"name": "Times of India", "type": "rss", "url": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms", "tags": ["world"]}
+  ],
+  "niches": {
+    "tech": ["ai", "artificial intelligence", "openai", "anthropic", "chatgpt", "nvidia", "chip", "chips", "semiconductor", "startup", "robot", "robots", "cybersecurity", "hack", "hacked", "data breach", "iphone", "android", "smartphone", "software"],
+    "gaming": ["gaming", "video game", "video games", "nintendo", "playstation", "xbox", "steam", "esports", "gta", "switch 2", "valve", "fortnite", "minecraft", "roblox", "dlc"],
+    "finance": ["stock", "stocks", "shares", "markets", "inflation", "interest rate", "interest rates", "bitcoin", "crypto", "earnings", "ipo", "tariff", "tariffs", "recession", "investors", "wall street", "central bank"],
+    "consumer": ["recall", "recalled", "price hike", "subscription", "shrinkflation", "retail", "amazon", "walmart", "fast food", "viral", "tiktok", "boycott", "shoppers", "customers"],
+    "weird": ["bizarre", "florida man", "accidentally", "mistakenly", "stuck", "escaped", "raccoon", "alligator", "goose", "world record", "naked", "toilet", "ufo", "haunted", "stolen", "prank", "odd"]
+  }
+}

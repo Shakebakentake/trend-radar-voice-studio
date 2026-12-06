@@ -1,0 +1,6 @@
+# Everything the app needs. Voices use the online edge-tts engine unless you also
+# install requirements-kokoro.txt (local voices).
+fastapi
+uvicorn
+numpy
+edge-tts

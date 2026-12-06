@@ -1,0 +1,18 @@
+# Everything the app creates at run time: the headline database and rendered audio
+data/
+
+# Kokoro voice model files (354 MB, downloaded separately; see README)
+models/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor and tool folders
+.vscode/
+.idea/
+
+# Local settings
+.env

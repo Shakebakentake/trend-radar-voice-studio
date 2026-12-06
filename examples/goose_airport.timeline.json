@@ -1,0 +1,564 @@
+{
+ "version": 1,
+ "id": "20261128-204411",
+ "audio": "master.wav",
+ "sample_rate": 48000,
+ "duration_ms": 20663,
+ "loudness_lufs": -14.1,
+ "true_peak_db": -1.5,
+ "notes": "Times are milliseconds from the start of master.wav. peak and rms are 0..1 amplitudes of that speaker's own normalized line over the word; the limiter holds most peaks at its ceiling, so rms is the better mouth-openness signal. timing is 'engine' (reported by the TTS engine) or 'estimated' (anchored to pauses in the audio).",
+ "lines": [
+  {
+   "index": 0,
+   "character": "ALEX",
+   "emotion": "deadpan",
+   "punchline": false,
+   "interrupt": false,
+   "text": "Breaking news. A goose has shut down an entire airport.",
+   "engine": "kokoro",
+   "fallback_note": "",
+   "file": "lines/000_ALEX.wav",
+   "start_ms": 0,
+   "end_ms": 4212,
+   "peak": 0.75,
+   "words": [
+    {
+     "text": "Breaking",
+     "start_ms": 32,
+     "end_ms": 633,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.246
+    },
+    {
+     "text": "news.",
+     "start_ms": 633,
+     "end_ms": 1080,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.163
+    },
+    {
+     "text": "A",
+     "start_ms": 1440,
+     "end_ms": 1543,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.126
+    },
+    {
+     "text": "goose",
+     "start_ms": 1543,
+     "end_ms": 1923,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.247
+    },
+    {
+     "text": "has",
+     "start_ms": 1923,
+     "end_ms": 2164,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.224
+    },
+    {
+     "text": "shut",
+     "start_ms": 2164,
+     "end_ms": 2475,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.187
+    },
+    {
+     "text": "down",
+     "start_ms": 2475,
+     "end_ms": 2785,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.245
+    },
+    {
+     "text": "an",
+     "start_ms": 2785,
+     "end_ms": 2957,
+     "timing": "estimated",
+     "peak": 0.574,
+     "rms": 0.241
+    },
+    {
+     "text": "entire",
+     "start_ms": 2957,
+     "end_ms": 3406,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.18
+    },
+    {
+     "text": "airport.",
+     "start_ms": 3406,
+     "end_ms": 4130,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.147
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "character": "SAM",
+   "emotion": "excited",
+   "punchline": false,
+   "interrupt": false,
+   "text": "One goose? Against a whole airport?",
+   "engine": "kokoro",
+   "fallback_note": "",
+   "file": "lines/001_SAM.wav",
+   "start_ms": 4092,
+   "end_ms": 5988,
+   "peak": 0.75,
+   "words": [
+    {
+     "text": "One",
+     "start_ms": 4122,
+     "end_ms": 4303,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.271
+    },
+    {
+     "text": "goose?",
+     "start_ms": 4303,
+     "end_ms": 4702,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.215
+    },
+    {
+     "text": "Against",
+     "start_ms": 4823,
+     "end_ms": 5152,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.196
+    },
+    {
+     "text": "a",
+     "start_ms": 5152,
+     "end_ms": 5218,
+     "timing": "estimated",
+     "peak": 0.593,
+     "rms": 0.112
+    },
+    {
+     "text": "whole",
+     "start_ms": 5218,
+     "end_ms": 5460,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.197
+    },
+    {
+     "text": "airport?",
+     "start_ms": 5460,
+     "end_ms": 5922,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.131
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "character": "ALEX",
+   "emotion": "neutral",
+   "punchline": false,
+   "interrupt": false,
+   "text": "It walked onto the runway and refused to leave.",
+   "engine": "kokoro",
+   "fallback_note": "",
+   "file": "lines/002_ALEX.wav",
+   "start_ms": 6168,
+   "end_ms": 9222,
+   "peak": 0.75,
+   "words": [
+    {
+     "text": "It",
+     "start_ms": 6268,
+     "end_ms": 6431,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.2
+    },
+    {
+     "text": "walked",
+     "start_ms": 6431,
+     "end_ms": 6854,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.256
+    },
+    {
+     "text": "onto",
+     "start_ms": 6854,
+     "end_ms": 7147,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.183
+    },
+    {
+     "text": "the",
+     "start_ms": 7147,
+     "end_ms": 7375,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.27
+    },
+    {
+     "text": "runway",
+     "start_ms": 7375,
+     "end_ms": 7798,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.15
+    },
+    {
+     "text": "and",
+     "start_ms": 7798,
+     "end_ms": 8026,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.236
+    },
+    {
+     "text": "refused",
+     "start_ms": 8026,
+     "end_ms": 8514,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.192
+    },
+    {
+     "text": "to",
+     "start_ms": 8514,
+     "end_ms": 8677,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.161
+    },
+    {
+     "text": "leave.",
+     "start_ms": 8677,
+     "end_ms": 9178,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.157
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "character": "SAM",
+   "emotion": "confused",
+   "punchline": false,
+   "interrupt": false,
+   "text": "Did anyone try asking it nicely?",
+   "engine": "kokoro",
+   "fallback_note": "",
+   "file": "lines/003_SAM.wav",
+   "start_ms": 9542,
+   "end_ms": 11245,
+   "peak": 0.75,
+   "words": [
+    {
+     "text": "Did",
+     "start_ms": 9555,
+     "end_ms": 9730,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.259
+    },
+    {
+     "text": "anyone",
+     "start_ms": 9730,
+     "end_ms": 10061,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.244
+    },
+    {
+     "text": "try",
+     "start_ms": 10061,
+     "end_ms": 10240,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.187
+    },
+    {
+     "text": "asking",
+     "start_ms": 10240,
+     "end_ms": 10571,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.166
+    },
+    {
+     "text": "it",
+     "start_ms": 10571,
+     "end_ms": 10698,
+     "timing": "estimated",
+     "peak": 0.711,
+     "rms": 0.153
+    },
+    {
+     "text": "nicely?",
+     "start_ms": 10698,
+     "end_ms": 11162,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.162
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "character": "ALEX",
+   "emotion": "deadpan",
+   "punchline": false,
+   "interrupt": false,
+   "text": "They sent a negotiator. The goose bit him.",
+   "engine": "kokoro",
+   "fallback_note": "",
+   "file": "lines/004_ALEX.wav",
+   "start_ms": 11695,
+   "end_ms": 14695,
+   "peak": 0.75,
+   "words": [
+    {
+     "text": "They",
+     "start_ms": 11745,
+     "end_ms": 12013,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.215
+    },
+    {
+     "text": "sent",
+     "start_ms": 12013,
+     "end_ms": 12281,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.202
+    },
+    {
+     "text": "a",
+     "start_ms": 12281,
+     "end_ms": 12370,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.226
+    },
+    {
+     "text": "negotiator.",
+     "start_ms": 12370,
+     "end_ms": 13245,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.196
+    },
+    {
+     "text": "The",
+     "start_ms": 13565,
+     "end_ms": 13776,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.182
+    },
+    {
+     "text": "goose",
+     "start_ms": 13776,
+     "end_ms": 14108,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.226
+    },
+    {
+     "text": "bit",
+     "start_ms": 14108,
+     "end_ms": 14319,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.227
+    },
+    {
+     "text": "him.",
+     "start_ms": 14319,
+     "end_ms": 14615,
+     "timing": "estimated",
+     "peak": 0.665,
+     "rms": 0.098
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "character": "SAM",
+   "emotion": "excited",
+   "punchline": false,
+   "interrupt": true,
+   "text": "It bit the negotiator!",
+   "engine": "kokoro",
+   "fallback_note": "",
+   "file": "lines/005_SAM.wav",
+   "start_ms": 14345,
+   "end_ms": 15576,
+   "peak": 0.75,
+   "words": [
+    {
+     "text": "It",
+     "start_ms": 14356,
+     "end_ms": 14474,
+     "timing": "estimated",
+     "peak": 0.705,
+     "rms": 0.153
+    },
+    {
+     "text": "bit",
+     "start_ms": 14475,
+     "end_ms": 14640,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.187
+    },
+    {
+     "text": "the",
+     "start_ms": 14643,
+     "end_ms": 14806,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.257
+    },
+    {
+     "text": "negotiator!",
+     "start_ms": 14806,
+     "end_ms": 15505,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.167
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "character": "ALEX",
+   "emotion": "smug",
+   "punchline": false,
+   "interrupt": false,
+   "text": "Flights resumed after three hours.",
+   "engine": "kokoro",
+   "fallback_note": "",
+   "file": "lines/006_ALEX.wav",
+   "start_ms": 15836,
+   "end_ms": 18224,
+   "peak": 0.75,
+   "words": [
+    {
+     "text": "Flights",
+     "start_ms": 15886,
+     "end_ms": 16389,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.185
+    },
+    {
+     "text": "resumed",
+     "start_ms": 16389,
+     "end_ms": 16892,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.279
+    },
+    {
+     "text": "after",
+     "start_ms": 16892,
+     "end_ms": 17261,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.187
+    },
+    {
+     "text": "three",
+     "start_ms": 17261,
+     "end_ms": 17630,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.171
+    },
+    {
+     "text": "hours.",
+     "start_ms": 17630,
+     "end_ms": 18146,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.14
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "character": "SAM",
+   "emotion": "deadpan",
+   "punchline": true,
+   "interrupt": false,
+   "text": "The goose has not apologized.",
+   "engine": "kokoro",
+   "fallback_note": "",
+   "file": "lines/007_SAM.wav",
+   "start_ms": 18874,
+   "end_ms": 20663,
+   "peak": 0.75,
+   "words": [
+    {
+     "text": "The",
+     "start_ms": 18914,
+     "end_ms": 19106,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.184
+    },
+    {
+     "text": "goose",
+     "start_ms": 19106,
+     "end_ms": 19407,
+     "timing": "estimated",
+     "peak": 0.722,
+     "rms": 0.238
+    },
+    {
+     "text": "has",
+     "start_ms": 19407,
+     "end_ms": 19598,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.171
+    },
+    {
+     "text": "not",
+     "start_ms": 19598,
+     "end_ms": 19790,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.224
+    },
+    {
+     "text": "apologized.",
+     "start_ms": 19790,
+     "end_ms": 20594,
+     "timing": "estimated",
+     "peak": 0.75,
+     "rms": 0.151
+    }
+   ]
+  }
+ ]
+}

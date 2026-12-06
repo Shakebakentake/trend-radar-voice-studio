@@ -1,0 +1,4 @@
+# Optional: local voices with Kokoro. Needs Python 3.11 to 3.14.
+# Pinned to the version this project was tested with.
+# Also download the two model files into models/ (see README).
+kokoro-onnx==0.4.7
